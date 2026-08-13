@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tika Adela - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;600&amp;family=Sora:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "hero-dark": "#14121c",
+                        "hero-surface": "#1f1b2b",
+                        "hero-card": "#252033",
+                        "hero-muted": "#a5a0b8",
+                        "on-primary": "#ffffff",
+                        "soft-sky": "#9FD3E8",
+                        "tertiary-fixed-dim": "#cdc1e5",
+                        "surface-dim": "#dadadc",
+                        "on-primary-container": "#443267",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e8e8eb",
+                        "on-secondary-fixed": "#001d32",
+                        "secondary-fixed": "#cde5ff",
+                        "surface-container-highest": "#e3e2e5",
+                        "on-surface-variant": "#49454f",
+                        "primary-fixed-dim": "#d2bcfb",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#ebddff",
+                        "lavender-deep": "#C8A2C8",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "outline": "#7a757f",
+                        "on-secondary-container": "#43627e",
+                        "secondary-container": "#bddefe",
+                        "surface-tint": "#67558c",
+                        "surface-variant": "#e3e2e5",
+                        "inverse-primary": "#d2bcfb",
+                        "surface-container-low": "#181324",
+                        "on-tertiary-container": "#3f3754",
+                        "on-secondary-fixed-variant": "#294964",
+                        "on-background": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#635a78",
+                        "tertiary-container": "#aca1c3",
+                        "text-high-contrast": "#ffffff",
+                        "surface-bright": "#1a1425",
+                        "secondary": "#9FD3E8",
+                        "surface": "#14121c",
+                        "surface-container": "#201b2c",
+                        "blue-wash": "#DCEEFF",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-primary-fixed-variant": "#4f3d73",
+                        "primary-container": "#b19cd9",
+                        "inverse-surface": "#2f3033",
+                        "background": "#14121c",
+                        "secondary-fixed-dim": "#aacaea",
+                        "on-tertiary-fixed": "#1f1732",
+                        "inverse-on-surface": "#f1f0f3",
+                        "on-secondary": "#ffffff",
+                        "primary": "#67558c",
+                        "on-tertiary-fixed-variant": "#4b425f",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#cbc4d0",
+                        "on-surface": "#ffffff",
+                        "on-primary-fixed": "#220f44"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "container-max": "1200px",
+                        "base": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "display-xl-mobile": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Sora"],
+                        "label-sm": ["Inter"],
+                        "display-xl": ["Sora"],
+                        "script": ["Caveat", "cursive"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-xl-mobile": ["42px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "display-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Script Font Helper */
+        .font-script {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Dark Card Component System */
+        .dark-card {
+            background: rgba(32, 27, 44, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0px 12px 40px rgba(0, 0, 0, 0.35);
+        }
+        .bg-pattern {
+            background-image: radial-gradient(rgba(177, 156, 217, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* 1. Hero & Ambient Motion */
+        @keyframes watermarkBreathing {
+            0%, 100% { transform: scale(1) translateX(0); }
+            50% { transform: scale(1.02) translateX(12px); }
+        }
+        .animate-watermark {
+            animation: watermarkBreathing 9s ease-in-out infinite;
+        }
+
+        @keyframes floatCircle1 {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes floatCircle2 {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(12px); }
+        }
+        .animate-float-1 {
+            animation: floatCircle1 6s ease-in-out infinite;
+        }
+        .animate-float-2 {
+            animation: floatCircle2 7s ease-in-out infinite;
+        }
+
+        /* Mobile Hero Layering & Photo Bottom Alignment (max-width: 767px) */
+        @media (max-width: 767px) {
+            #home {
+                position: relative !important;
+                overflow: hidden !important;
+                padding-bottom: 0 !important;
+                margin-bottom: 0 !important;
+            }
+
+            .hero-watermark-container {
+                position: absolute !important;
+                inset: 0 !important;
+                z-index: 2 !important;
+                opacity: 0.16 !important;
+                pointer-events: none !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                padding-top: 30vh !important;
+                padding-bottom: 0 !important;
+                overflow: hidden !important;
+            }
+
+            .hero-watermark-container h1 {
+                font-size: 26vw !important;
+                line-height: 1 !important;
+                letter-spacing: -0.04em !important;
+                white-space: nowrap !important;
+                text-transform: uppercase !important;
+            }
+
+            .hero-photo-container {
+                position: relative !important;
+                z-index: 10 !important;
+                margin-top: 1rem !important;
+                margin-bottom: 0 !important;
+                padding-bottom: 0 !important;
+                display: flex !important;
+                align-items: flex-end !important;
+                justify-content: center !important;
+                width: 100% !important;
+            }
+
+            .hero-photo-wrapper {
+                position: relative !important;
+                z-index: 10 !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                outline: none !important;
+                display: flex !important;
+                align-items: flex-end !important;
+                justify-content: center !important;
+                width: 100% !important;
+                max-width: 320px !important;
+            }
+
+            .hero-photo-img {
+                display: block !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                border: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                object-fit: contain !important;
+                object-position: bottom center !important;
+                max-height: 54vh !important;
+                vertical-align: bottom !important;
+            }
+        }
+        /* Typewriter Cursor Blink Animation */
+        @keyframes twBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .tw-cursor {
+            animation: twBlink 550ms ease-in-out infinite;
+        }
+
+        /* Basic Website Interaction Protection CSS */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        input,
+        textarea,
+        select,
+        [contenteditable="true"] {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        img {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+
+        /* 2. Scroll Reveal Animations */
+        .js .reveal-item {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .js .reveal-item.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger Delays */
+        .reveal-delay-100 { transition-delay: 100ms !important; }
+        .reveal-delay-200 { transition-delay: 200ms !important; }
+        .reveal-delay-300 { transition-delay: 300ms !important; }
+        .reveal-delay-400 { transition-delay: 400ms !important; }
+        .reveal-delay-500 { transition-delay: 500ms !important; }
+
+        /* 3. Hover & Interactive Animations */
+        .btn-animate {
+            transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 300ms ease-out;
+        }
+        .btn-animate:hover {
+            transform: scale(1.03) translateY(-1px);
+            box-shadow: 0px 8px 24px rgba(103, 85, 140, 0.4);
+        }
+
+        .project-card-animate {
+            transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card-animate:hover {
+            transform: translateY(-6px);
+            box-shadow: 0px 16px 40px rgba(159, 211, 232, 0.15);
+        }
+        .project-card-animate:hover .arrow-animate {
+            transform: translate(3px, -3px) rotate(45deg);
+            color: #9FD3E8;
+        }
+        .arrow-animate {
+            transition: transform 300ms ease-out, color 300ms ease-out;
+        }
+
+        .skill-badge {
+            transition: transform 250ms ease-out, border-color 250ms ease-out, color 250ms ease-out, box-shadow 250ms ease-out;
+        }
+        .skill-badge:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0px 6px 20px rgba(159, 211, 232, 0.2);
+        }
+
+        /* 4. Navbar 2-State Behavior: State 1 (Hero Overlay / Seamless) -> State 2 (Floating Pill) */
+        #main-header {
+            top: 0;
+            transition: top 350ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #main-header #nav-container {
+            max-width: 100%;
+            padding-left: 2.5rem;
+            padding-right: 2.5rem;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            transition: max-width 350ms cubic-bezier(0.16, 1, 0.3, 1), padding 350ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #main-header #floating-navbar {
+            background-color: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-color: transparent;
+            box-shadow: none;
+            border-radius: 0;
+            padding: 0;
+            transition: background-color 350ms cubic-bezier(0.16, 1, 0.3, 1), 
+                        border-radius 350ms cubic-bezier(0.16, 1, 0.3, 1), 
+                        border-color 350ms cubic-bezier(0.16, 1, 0.3, 1), 
+                        box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1), 
+                        backdrop-filter 350ms cubic-bezier(0.16, 1, 0.3, 1),
+                        padding 350ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* State 2: Scrolled Mode (scrollY > 50px) */
+        #main-header.nav-scrolled {
+            top: 1rem;
+        }
+        #main-header.nav-scrolled #nav-container {
+            max-width: 64rem; /* max-w-5xl */
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        #main-header.nav-scrolled #floating-navbar {
+            background-color: rgba(20, 18, 28, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 9999px; /* rounded-full */
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            padding-top: 0.625rem;
+            padding-bottom: 0.625rem;
+        }
+
+        #mobile-menu {
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: max-height 350ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease-out, transform 300ms ease-out;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        #mobile-menu.menu-open {
+            max-height: 420px;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .icon-spin {
+            transition: transform 300ms ease-out;
+        }
+        .icon-spin.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* 5. Accessibility Fallback */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .js .reveal-item {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .animate-watermark, .animate-float-1, .animate-float-2 {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-hero-dark text-white font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Tika Adela Navbar (State 1: Seamless Transparent Hero Overlay -> State 2: Scrolled Floating Pill) -->
+<header class="fixed top-0 left-0 right-0 z-50 w-full transition-all duration-350 ease-out" id="main-header">
+    <div class="w-full max-w-full mx-auto transition-all duration-350 ease-out" id="nav-container">
+        <nav class="relative bg-transparent backdrop-blur-none border-b border-transparent rounded-none transition-all duration-350 ease-out flex items-center justify-between" id="floating-navbar">
+            
+            <!-- Left Side: Tika Adela Brand Identity -->
+            <a class="font-headline-md text-base md:text-lg font-extrabold text-white tracking-tight flex items-center gap-0.5 shrink-0" href="#home">
+                Tika Adela<span class="text-soft-sky font-bold text-xl leading-none">.</span>
+            </a>
+
+            <!-- Center: Desktop Nav Links (Tentang, Keahlian, Proyek, Pendidikan, Kontak) -->
+            <div class="hidden md:flex items-center gap-2 transition-all duration-300" id="desktop-nav">
+                <a class="nav-link text-xs font-semibold px-4 py-1.5 rounded-full text-soft-sky bg-primary/30 transition-all duration-300" href="#tentang">Tentang</a>
+                <a class="nav-link text-xs font-medium px-4 py-1.5 rounded-full text-hero-muted hover:text-white transition-all duration-300" href="#keahlian">Keahlian</a>
+                <a class="nav-link text-xs font-medium px-4 py-1.5 rounded-full text-hero-muted hover:text-white transition-all duration-300" href="#proyek">Proyek</a>
+                <a class="nav-link text-xs font-medium px-4 py-1.5 rounded-full text-hero-muted hover:text-white transition-all duration-300" href="#pendidikan">Pendidikan</a>
+                <a class="nav-link text-xs font-medium px-4 py-1.5 rounded-full text-hero-muted hover:text-white transition-all duration-300" href="#kontak">Kontak</a>
+            </div>
+
+            <!-- Right Side: Language Switcher + GitHub Button + Download CV Button -->
+            <div class="hidden md:flex items-center gap-3 shrink-0">
+                <!-- Language Switcher Pill -->
+
+
+                <!-- GitHub Circular Button -->
+                <a aria-label="GitHub Profile" class="w-9 h-9 rounded-full border border-white/20 bg-white/5 hover:border-soft-sky hover:bg-soft-sky/10 text-white flex items-center justify-center transition-all duration-300" href="https://github.com" target="_blank">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+
+                <!-- Download CV CTA Button -->
+                <a class="bg-gradient-to-r from-primary to-[#4a6785] text-white font-label-sm text-xs font-semibold px-5 py-2.5 rounded-full btn-animate flex items-center gap-1.5 shadow-lg shadow-primary/30 border border-white/10 cursor-pointer" href="CV_ats_tikaadella.pdf" download="CV_ats_tikaadella.pdf" id="nav-download-cv-btn">
+                    DOWNLOAD CV
+                    <span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden text-white p-1.5 rounded-full bg-white/5 border border-white/10 focus:outline-none flex items-center justify-center">
+                <span class="material-symbols-outlined icon-spin text-xl" id="menu-icon" data-icon="menu" style="font-variation-settings: 'FILL' 0;">menu</span>
+            </button>
+        </nav>
+
+        <!-- Mobile Dropdown Panel -->
+        <div id="mobile-menu" class="md:hidden bg-[#181324]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-4 mt-2 shadow-2xl space-y-3 transition-all duration-300">
+            <div class="space-y-1" id="mobile-nav">
+                <a class="mobile-nav-link block font-label-sm text-xs font-semibold px-4 py-2.5 rounded-xl text-soft-sky bg-primary/30" href="#tentang">Tentang</a>
+                <a class="mobile-nav-link block font-label-sm text-xs font-medium px-4 py-2.5 rounded-xl text-hero-muted hover:text-white hover:bg-white/5" href="#keahlian">Keahlian</a>
+                <a class="mobile-nav-link block font-label-sm text-xs font-medium px-4 py-2.5 rounded-xl text-hero-muted hover:text-white hover:bg-white/5" href="#proyek">Proyek</a>
+                <a class="mobile-nav-link block font-label-sm text-xs font-medium px-4 py-2.5 rounded-xl text-hero-muted hover:text-white hover:bg-white/5" href="#pendidikan">Pendidikan</a>
+                <a class="mobile-nav-link block font-label-sm text-xs font-medium px-4 py-2.5 rounded-xl text-hero-muted hover:text-white hover:bg-white/5" href="#kontak">Kontak</a>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                <a aria-label="GitHub Profile" class="w-9 h-9 rounded-xl border border-white/20 bg-white/5 text-white flex items-center justify-center shrink-0" href="https://github.com" target="_blank">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+                <a class="flex-1 text-center bg-gradient-to-r from-primary to-[#4a6785] text-white font-label-sm text-xs font-semibold py-2.5 px-3 rounded-xl btn-animate flex items-center justify-center gap-1.5" href="CV_ats_tikaadella.pdf" download="CV_ats_tikaadella.pdf">
+                    DOWNLOAD CV
+                    <span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="relative min-h-[95vh] flex items-end pt-28 pb-0 overflow-hidden bg-hero-dark text-white bg-pattern" id="home">
+        <!-- Giant Background Typography Bleeding Off Edges -->
+        <div class="absolute inset-0 flex items-center justify-center select-none pointer-events-none opacity-[0.06] overflow-hidden hero-watermark-container">
+            <h1 class="font-display-xl text-[24vw] leading-none text-primary-container/20 font-black uppercase whitespace-nowrap tracking-tighter animate-watermark">
+                PORTFOLIO
+            </h1>
+        </div>
+
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-0 items-end relative z-10">
+            <!-- Left Content Area (~45%) -->
+            <div class="col-span-1 lg:col-span-5 flex flex-col justify-center space-y-5 z-20 lg:pr-4">
+                <!-- Top-Left Role Badge -->
+                <div class="reveal-item">
+                </div>
+
+                <!-- Accent Greeting & Massive Stacked Name -->
+                <div class="space-y-1 min-h-[135px] sm:min-h-[160px] md:min-h-[190px]">
+                    <p class="font-script text-3xl md:text-4xl text-soft-sky mb-1 reveal-item reveal-delay-100">
+                        <span id="tw-greeting">Hello, I'm</span><span class="tw-cursor inline-block w-[3px] h-[0.85em] bg-soft-sky align-middle ml-1 hidden" id="tw-cursor-1"></span>
+                    </p>
+                    <h1 class="font-display-xl-mobile md:font-display-xl text-[52px] md:text-[76px] lg:text-[80px] leading-[0.92] font-extrabold text-white tracking-tight reveal-item reveal-delay-200">
+                        <span id="tw-name-line1">TIKA</span><br/>
+                        <span class="text-white" id="tw-name-line2">ADELA</span><span class="tw-cursor inline-block w-[4px] h-[0.8em] bg-white align-middle ml-1 hidden" id="tw-cursor-2"></span>
+                    </h1>
+                </div>
+
+                <!-- Subtitle/Role -->
+                <h2 class="font-headline-md text-headline-md text-primary-container font-semibold tracking-wide uppercase text-xs md:text-sm reveal-item reveal-delay-300 min-h-[22px]">
+                    <span id="tw-subtitle">Mahasiswa Teknik Informatika</span><span class="tw-cursor inline-block w-[3px] h-[0.85em] bg-primary-container align-middle ml-1 hidden" id="tw-cursor-3"></span>
+                </h2>
+
+                <!-- Bio Description -->
+                <p class="font-body-md text-body-md text-hero-muted max-w-md leading-relaxed text-sm reveal-item reveal-delay-400">
+                    Saya adalah mahasiswa Teknik Informatika yang memiliki ketertarikan mendalam pada pengembangan web. Selalu bersemangat untuk belajar teknologi baru dan siap mengaplikasikan pengetahuan dalam lingkungan profesional melalui kesempatan magang.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-3 pt-2 reveal-item reveal-delay-500">
+                    <a id="download-cv-btn" class="bg-primary text-on-primary font-label-sm text-xs font-semibold px-7 py-3.5 rounded-full btn-animate flex items-center gap-2 shadow-lg shadow-primary/25 cursor-pointer" href="CV_ats_tikaadella.pdf" download="CV_ats_tikaadella.pdf">
+                        Download CV
+                        <span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                    </a>
+                    <a class="bg-hero-surface/90 text-soft-sky border border-soft-sky/40 font-label-sm text-xs font-semibold px-7 py-3.5 rounded-full btn-animate hover:bg-soft-sky/10" href="#kontak">
+                        Hubungi Saya
+                    </a>
+                </div>
+
+                <!-- Status Indicator -->
+                <div class="flex items-center gap-2.5 text-xs text-hero-muted pt-1 reveal-item reveal-delay-500">
+                    <span class="material-symbols-outlined text-soft-sky text-base">public</span>
+                    <span class="tracking-wider uppercase font-medium">Open for Internship Opportunities</span>
+                </div>
+            </div>
+
+            <!-- Center Photo Area — transparent cutout, person touches hero bottom -->
+            <div class="col-span-1 lg:col-span-4 relative flex items-end justify-center z-10 my-0 lg:my-0 lg:mb-0 order-last lg:order-none hero-photo-container">
+                <!-- Invisible wrapper — no bg, no border, no shadow, no card, no vignette -->
+                <div class="relative w-full max-w-[380px] lg:max-w-[420px] mx-auto reveal-item reveal-delay-200 hero-photo-wrapper" style="background:none;border:none;box-shadow:none;outline:none;">
+                    <img alt="Tika Adela Portrait" class="w-full h-auto max-h-[85vh] object-contain object-bottom mx-auto block drop-shadow-[0_4px_40px_rgba(103,85,140,0.25)] hero-photo-img" src="tika.webp" style="background:none;border:none;box-shadow:none;"/>
+                </div>
+
+
+                <!-- Decorative Ambient Glowing Circles -->
+                <div class="absolute -top-10 -right-10 w-44 h-44 bg-primary/30 rounded-full blur-3xl -z-10 animate-float-1"></div>
+                <div class="absolute -bottom-10 -left-10 w-44 h-44 bg-soft-sky/20 rounded-full blur-3xl -z-10 animate-float-2"></div>
+            </div>
+
+            <!-- Right Statistics Area (~23%) — Stacked vertically, aligned to photo -->
+            <div class="col-span-1 lg:col-span-3 flex flex-col justify-center space-y-6 lg:border-l lg:border-white/10 lg:pl-8 z-20 reveal-item reveal-delay-300">
+                <div class="grid grid-cols-3 lg:grid-cols-1 gap-6 lg:gap-10">
+                    <!-- Stat 1 -->
+                    <div class="border-b-0 lg:border-b border-white/10 pb-0 lg:pb-5 text-center lg:text-left">
+                        <p class="font-headline-lg text-2xl lg:text-4xl font-extrabold text-soft-sky">Sem 6</p>
+                        <p class="font-label-sm text-[10px] lg:text-[11px] text-hero-muted uppercase tracking-wider mt-1">STIMIK Mardira ID</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="border-b-0 lg:border-b border-white/10 pb-0 lg:pb-5 text-center lg:text-left">
+                        <p class="font-headline-lg text-2xl lg:text-4xl font-extrabold text-soft-sky">02+</p>
+                        <p class="font-label-sm text-[10px] lg:text-[11px] text-hero-muted uppercase tracking-wider mt-1">Projects Built</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="text-center lg:text-left">
+                        <p class="font-headline-lg text-2xl lg:text-4xl font-extrabold text-soft-sky">08+</p>
+                        <p class="font-label-sm text-[10px] lg:text-[11px] text-hero-muted uppercase tracking-wider mt-1">Hard Skills</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section class="py-section-gap bg-[#181324] border-t border-white/5 relative" id="tentang">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <!-- About Text -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="reveal-item">
+                        <span class="text-xs font-semibold text-soft-sky tracking-widest uppercase block mb-1">About Me</span>
+                        <h2 class="font-headline-lg text-headline-lg text-white uppercase tracking-wide">Tentang Saya</h2>
+                        <div class="w-12 h-1 bg-primary-container rounded-full mb-6"></div>
+                    </div>
+                    <p class="font-body-md text-body-md text-hero-muted reveal-item reveal-delay-100">
+                        Saat ini saya sedang menempuh pendidikan S1 Teknik Informatika di STIMIK MARDIRA INDONESIA (Semester 6). Perjalanan akademik saya berfokus pada pembangunan fondasi yang kuat dalam rekayasa perangkat lunak dan pengembangan sistem berbasis web.
+                    </p>
+                    <p class="font-body-md text-body-md text-hero-muted reveal-item reveal-delay-200">
+                        Saya percaya bahwa desain yang baik bukan hanya tentang bagaimana sesuatu terlihat, tetapi bagaimana ia berfungsi untuk memecahkan masalah pengguna. Tujuan saya adalah menggabungkan logika teknis dengan pengalaman pengguna yang mulus.
+                    </p>
+                    <div class="pt-4 grid grid-cols-2 gap-4">
+                        <div class="dark-card p-5 rounded-2xl flex flex-col items-center justify-center text-center reveal-item reveal-delay-300">
+                            <div class="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary-container mb-3">
+                                <span class="material-symbols-outlined text-xl" data-icon="school">school</span>
+                            </div>
+                            <h3 class="font-label-sm text-label-sm text-white">Mahasiswa</h3>
+                            <p class="text-[12px] text-hero-muted mt-1">Semester 6</p>
+                        </div>
+                        <div class="dark-card p-5 rounded-2xl flex flex-col items-center justify-center text-center reveal-item reveal-delay-400">
+                            <div class="w-10 h-10 rounded-full bg-soft-sky/20 border border-soft-sky/40 flex items-center justify-center text-soft-sky mb-3">
+                                <span class="material-symbols-outlined text-xl" data-icon="code">code</span>
+                            </div>
+                            <h3 class="font-label-sm text-label-sm text-white">Web Dev</h3>
+                            <p class="text-[12px] text-hero-muted mt-1">Frontend &amp; Backend</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What I Do Cards -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center justify-between mb-8 reveal-item">
+                        <h3 class="font-headline-md text-headline-md text-white uppercase tracking-wider">What I Do</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <!-- Card 1 -->
+                        <div class="dark-card p-6 md:p-8 rounded-2xl hover:-translate-y-1 transition-transform duration-300 group reveal-item reveal-delay-100">
+                            <div class="flex items-start gap-6">
+                                <div class="w-12 h-12 rounded-full border border-primary-container/40 bg-primary/20 flex items-center justify-center text-primary-container group-hover:bg-primary group-hover:text-white transition-colors duration-300 shrink-0">
+                                    <span class="material-symbols-outlined text-2xl" data-icon="web">web</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-headline-md text-white mb-2 text-xl">Web Development</h4>
+                                    <p class="font-body-md text-body-md text-hero-muted text-sm leading-relaxed">Membangun antarmuka pengguna yang responsif dan interaktif menggunakan teknologi web modern untuk memberikan pengalaman digital yang optimal.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="dark-card p-6 md:p-8 rounded-2xl hover:-translate-y-1 transition-transform duration-300 group reveal-item reveal-delay-200">
+                            <div class="flex items-start gap-6">
+                                <div class="w-12 h-12 rounded-full border border-soft-sky/40 bg-soft-sky/20 flex items-center justify-center text-soft-sky group-hover:bg-soft-sky group-hover:text-hero-dark transition-colors duration-300 shrink-0">
+                                    <span class="material-symbols-outlined text-2xl" data-icon="dns">dns</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-headline-md text-white mb-2 text-xl">Backend Development</h4>
+                                    <p class="font-body-md text-body-md text-hero-muted text-sm leading-relaxed">Mengembangkan logika server-side yang tangguh dan API yang efisien, berfokus pada implementasi Java dan framework Spring Boot.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="dark-card p-6 md:p-8 rounded-2xl hover:-translate-y-1 transition-transform duration-300 group reveal-item reveal-delay-300">
+                            <div class="flex items-start gap-6">
+                                <div class="w-12 h-12 rounded-full border border-tertiary-container/40 bg-tertiary/20 flex items-center justify-center text-tertiary-container group-hover:bg-tertiary group-hover:text-white transition-colors duration-300 shrink-0">
+                                    <span class="material-symbols-outlined text-2xl" data-icon="database">database</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-headline-md text-white mb-2 text-xl">Database Management</h4>
+                                    <p class="font-body-md text-body-md text-hero-muted text-sm leading-relaxed">Merancang dan mengelola skema basis data relasional menggunakan MySQL untuk memastikan integritas dan ketersediaan data.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keahlian Section -->
+    <section class="py-section-gap bg-hero-dark border-t border-white/5 relative" id="keahlian">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-white/10 pb-6 reveal-item">
+                <div>
+                    <span class="text-xs font-semibold text-soft-sky tracking-widest uppercase block mb-1">Competencies</span>
+                    <h2 class="font-headline-lg text-headline-lg text-white uppercase tracking-wide">Keahlian &amp; Skills</h2>
+                </div>
+                <div class="w-12 h-1 bg-primary-container rounded-full mt-4 md:mt-0"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Hard Skills Card -->
+                <div class="dark-card p-8 rounded-3xl space-y-6 reveal-item reveal-delay-100">
+                    <div class="flex items-center gap-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 border border-primary-container/40 flex items-center justify-center text-primary-container shrink-0">
+                            <span class="material-symbols-outlined text-xl" data-icon="terminal">terminal</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline-md text-headline-md text-white text-xl">Technical / Hard Skills</h3>
+                            <p class="font-label-sm text-xs text-hero-muted">Bahasa Pemrograman &amp; Tools</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="code">code</span> Java
+                        </span>
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="layers">layers</span> Spring Boot
+                        </span>
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="api">api</span> REST API
+                        </span>
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="html">html</span> HTML &amp; CSS
+                        </span>
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="database">database</span> MySQL
+                        </span>
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="data_object">data_object</span> CRUD
+                        </span>
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="commit">commit</span> Git &amp; GitHub
+                        </span>
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="integration_instructions">integration_instructions</span> Visual Studio Code
+                        </span>
+                        <span class="px-4 py-2 bg-black/40 border border-primary-container/30 rounded-xl text-white font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-soft-sky text-base" data-icon="description">description</span> Microsoft Office
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills Card -->
+                <div class="dark-card p-8 rounded-3xl space-y-6 reveal-item reveal-delay-200">
+                    <div class="flex items-center gap-4 border-b border-white/10 pb-4">
+                        <div class="w-10 h-10 rounded-full bg-soft-sky/20 border border-soft-sky/40 flex items-center justify-center text-soft-sky shrink-0">
+                            <span class="material-symbols-outlined text-xl" data-icon="psychology">psychology</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline-md text-headline-md text-white text-xl">Soft Skills</h3>
+                            <p class="font-label-sm text-xs text-hero-muted">Kemampuan Kerja &amp; Karakter</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 bg-soft-sky/10 border border-soft-sky/30 rounded-xl text-soft-sky font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-base" data-icon="lightbulb">lightbulb</span> Problem Solving
+                        </span>
+                        <span class="px-4 py-2 bg-soft-sky/10 border border-soft-sky/30 rounded-xl text-soft-sky font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-base" data-icon="groups">groups</span> Teamwork
+                        </span>
+                        <span class="px-4 py-2 bg-soft-sky/10 border border-soft-sky/30 rounded-xl text-soft-sky font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-base" data-icon="chat">chat</span> Communication
+                        </span>
+                        <span class="px-4 py-2 bg-soft-sky/10 border border-soft-sky/30 rounded-xl text-soft-sky font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-base" data-icon="schedule">schedule</span> Time Management
+                        </span>
+                        <span class="px-4 py-2 bg-soft-sky/10 border border-soft-sky/30 rounded-xl text-soft-sky font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-base" data-icon="alt_route">alt_route</span> Adaptability
+                        </span>
+                        <span class="px-4 py-2 bg-soft-sky/10 border border-soft-sky/30 rounded-xl text-soft-sky font-label-sm text-xs flex items-center gap-2 skill-badge">
+                            <span class="material-symbols-outlined text-base" data-icon="extension">extension</span> Critical Thinking
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Projects Section -->
+    <section class="py-section-gap bg-[#181324] border-t border-white/5 relative" id="proyek">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-white/10 pb-6 reveal-item">
+                <div>
+                    <span class="text-xs font-semibold text-soft-sky tracking-widest uppercase block mb-1">Portfolio</span>
+                    <h2 class="font-headline-lg text-headline-lg text-white uppercase tracking-wide">Selected Projects</h2>
+                </div>
+                <a class="font-label-sm text-label-sm text-soft-sky flex items-center gap-2 mt-4 md:mt-0 hover:text-white transition-colors group" href="#proyek">
+                    VIEW ALL PROJECTS 
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- 2-Column Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="group cursor-pointer project-card-animate reveal-item reveal-delay-100">
+                    <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 border border-white/10 dark-card p-2 flex items-center justify-center">
+                        <div class="w-full h-full rounded-xl overflow-hidden border border-white/10 flex flex-col relative bg-hero-surface/80">
+                            <div class="h-7 border-b border-white/10 bg-black/50 flex items-center px-4 gap-2 shrink-0 z-10">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-400/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-400/80"></div>
+                                <span class="text-[10px] text-hero-muted ml-2 font-mono">fashion-rekomendasi.app</span>
+                            </div>
+                            <div class="flex-1 w-full h-full relative overflow-hidden flex items-center justify-center bg-[#14121c]">
+                                <img src="pakar.svg" alt="Sistem Rekomendasi Produk Fashion" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-start pt-2">
+                        <div class="flex gap-4 items-start">
+                            <span class="font-headline-lg text-3xl font-extrabold text-soft-sky tracking-tight">01</span>
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-white text-xl group-hover:text-soft-sky transition-colors">Sistem Rekomendasi Produk Fashion</h3>
+                                <p class="font-body-md text-body-md text-hero-muted mt-1 text-sm max-w-sm">Aplikasi berbasis web yang memberikan rekomendasi produk fashion berdasarkan preferensi pengguna menggunakan metode Collaborative Filtering.</p>
+                                <div class="flex gap-2 mt-3">
+                                    <span class="px-3 py-1 bg-soft-sky/10 border border-soft-sky/30 text-soft-sky text-xs font-semibold rounded-full skill-badge">PHP</span>
+                                    <span class="px-3 py-1 bg-white/5 border border-white/10 text-hero-muted text-xs font-semibold rounded-full skill-badge">MySQL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white shrink-0 group-hover:border-soft-sky group-hover:bg-soft-sky/10 transition-colors">
+                            <span class="material-symbols-outlined text-lg arrow-animate" data-icon="north_east">north_east</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group cursor-pointer project-card-animate reveal-item reveal-delay-200">
+                    <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 border border-white/10 dark-card p-2 flex items-center justify-center">
+                        <div class="w-full h-full rounded-xl overflow-hidden border border-white/10 flex flex-col relative bg-hero-surface/80">
+                            <div class="h-7 border-b border-white/10 bg-black/50 flex items-center px-4 gap-2 shrink-0 z-10">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-400/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-400/80"></div>
+                                <span class="text-[10px] text-hero-muted ml-2 font-mono">klinik-management.sys</span>
+                            </div>
+                            <div class="flex-1 w-full h-full relative overflow-hidden flex items-center justify-center bg-[#14121c]">
+                                <img src="kelinik.svg" alt="Sistem Informasi Manajemen Klinik" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-start pt-2">
+                        <div class="flex gap-4 items-start">
+                            <span class="font-headline-lg text-3xl font-extrabold text-primary-container tracking-tight">02</span>
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-white text-xl group-hover:text-primary-container transition-colors">Sistem Informasi Manajemen Klinik</h3>
+                                <p class="font-body-md text-body-md text-hero-muted mt-1 text-sm max-w-sm">Platform digital terintegrasi untuk mengelola data pasien, rekam medis, dan antrean operasional klinik.</p>
+                                <div class="flex gap-2 mt-3">
+                                    <span class="px-3 py-1 bg-primary/20 border border-primary-container/40 text-primary-container text-xs font-semibold rounded-full skill-badge">Java</span>
+                                    <span class="px-3 py-1 bg-primary/20 border border-primary-container/40 text-primary-container text-xs font-semibold rounded-full skill-badge">Spring Boot</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white shrink-0 group-hover:border-primary-container group-hover:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-lg arrow-animate" data-icon="north_east">north_east</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pendidikan Section -->
+    <section class="py-section-gap bg-[#1a1425] border-t border-white/5 relative" id="pendidikan">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                <!-- Column 1: Pendidikan (lg:col-span-5) -->
+                <div class="lg:col-span-5 dark-card p-6 md:p-8 rounded-3xl flex flex-col justify-between space-y-6 reveal-item">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-4">
+                            <span class="w-2.5 h-2.5 rounded-full bg-soft-sky"></span>
+                            <h3 class="font-headline-md text-headline-md text-white uppercase text-lg tracking-wider">Pendidikan</h3>
+                        </div>
+
+                        <!-- Education Item -->
+                        <div class="mb-6">
+                            <span class="text-xs font-semibold text-soft-sky tracking-widest uppercase block mb-3">RIWAYAT PENDIDIKAN</span>
+                            <div class="p-5 rounded-2xl bg-black/30 border border-white/10 flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-headline-md text-white text-base font-bold">STIMIK MARDIRA INDONESIA</h4>
+                                    <p class="text-xs text-hero-muted mt-1">Bandung, Jawa Barat</p>
+                                    <p class="text-xs text-soft-sky font-semibold mt-1">S1 / Teknik Informatika — Semester 6</p>
+                                    <p class="text-xs text-hero-muted/80 mt-2">Fokus pada Rekayasa Perangkat Lunak, Pemrograman Web, REST API, dan Basis Data.</p>
+                                </div>
+                                <span class="px-3 py-1 bg-primary/30 border border-primary-container/40 text-primary-container text-[11px] font-semibold rounded-full shrink-0">
+                                    2023 – Sekarang
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Career Goal -->
+                        <div>
+                            <span class="text-xs font-semibold text-primary-container tracking-widest uppercase block mb-3">TARGET KARIR</span>
+                            <div class="p-5 rounded-2xl bg-primary/10 border border-primary-container/30">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="material-symbols-outlined text-soft-sky text-lg">work</span>
+                                    <h4 class="font-headline-md text-white text-sm font-bold">Web / Software Developer Intern</h4>
+                                </div>
+                                <p class="text-xs text-hero-muted leading-relaxed">
+                                    Siap mengaplikasikan ilmu akademik dan keterampilan teknis untuk mengembangkan aplikasi web profesional melalui kesempatan magang.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Work Process (lg:col-span-4) -->
+                <div class="lg:col-span-4 dark-card p-6 md:p-8 rounded-3xl space-y-6 reveal-item reveal-delay-100">
+                    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+                        <h3 class="font-headline-md text-headline-md text-white uppercase text-lg tracking-wider">Work Process</h3>
+                    </div>
+
+                    <!-- 5 Timeline Steps -->
+                    <div class="relative space-y-6 before:absolute before:left-5 before:top-3 before:bottom-3 before:w-0.5 before:bg-white/10">
+                        <!-- Step 1 -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full border border-soft-sky/50 bg-[#1f1b2b] flex items-center justify-center text-soft-sky shrink-0 z-10">
+                                <span class="material-symbols-outlined text-lg">search</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-soft-sky">01</span>
+                                    <h4 class="font-headline-md text-white text-sm font-bold uppercase">RISET &amp; ANALISIS</h4>
+                                </div>
+                                <p class="text-xs text-hero-muted mt-1 leading-relaxed">Understanding project needs, target users, and technical requirements.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full border border-primary-container/50 bg-[#1f1b2b] flex items-center justify-center text-primary-container shrink-0 z-10">
+                                <span class="material-symbols-outlined text-lg">lightbulb</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-primary-container">02</span>
+                                    <h4 class="font-headline-md text-white text-sm font-bold uppercase">RANCANG KONSEP</h4>
+                                </div>
+                                <p class="text-xs text-hero-muted mt-1 leading-relaxed">Planning system flow, database structure, and wireframes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full border border-soft-sky/50 bg-[#1f1b2b] flex items-center justify-center text-soft-sky shrink-0 z-10">
+                                <span class="material-symbols-outlined text-lg">code</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-soft-sky">03</span>
+                                    <h4 class="font-headline-md text-white text-sm font-bold uppercase">DESAIN &amp; CODING</h4>
+                                </div>
+                                <p class="text-xs text-hero-muted mt-1 leading-relaxed">Building the interface and backend logic with clean, maintainable code.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full border border-primary-container/50 bg-[#1f1b2b] flex items-center justify-center text-primary-container shrink-0 z-10">
+                                <span class="material-symbols-outlined text-lg">bug_report</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-primary-container">04</span>
+                                    <h4 class="font-headline-md text-white text-sm font-bold uppercase">UJI COBA</h4>
+                                </div>
+                                <p class="text-xs text-hero-muted mt-1 leading-relaxed">Testing CRUD functionality and API integration thoroughly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="flex items-start gap-4 relative">
+                            <div class="w-10 h-10 rounded-full border border-soft-sky/50 bg-[#1f1b2b] flex items-center justify-center text-soft-sky shrink-0 z-10">
+                                <span class="material-symbols-outlined text-lg">send</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-soft-sky">05</span>
+                                    <h4 class="font-headline-md text-white text-sm font-bold uppercase">DEPLOY &amp; EVALUASI</h4>
+                                </div>
+                                <p class="text-xs text-hero-muted mt-1 leading-relaxed">Finalizing, deploying, and refining based on feedback.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Quote Card (lg:col-span-3) -->
+                <div class="lg:col-span-3 bg-gradient-to-br from-primary via-[#4b3c69] to-[#3a5670] rounded-3xl p-8 flex flex-col justify-between text-white relative overflow-hidden border border-white/20 shadow-2xl min-h-[380px] reveal-item reveal-delay-200">
+                    <div class="absolute -top-10 -right-10 w-36 h-36 bg-soft-sky/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Top Quote Glyph -->
+                    <div>
+                        <span class="material-symbols-outlined text-5xl text-soft-sky/80" data-icon="format_quote">format_quote</span>
+                    </div>
+
+                    <!-- Middle Quote Text -->
+                    <div class="my-6">
+                        <p class="font-headline-md italic text-lg leading-snug text-white/95">
+                            "Belajar adalah proses tanpa akhir, dan setiap baris kode adalah langkah baru."
+                        </p>
+                        <p class="font-script text-2xl text-soft-sky mt-4">Tika Adela</p>
+                    </div>
+
+                    <!-- Bottom Accent Bar -->
+                    <div class="pt-4 border-t border-white/20 flex items-center justify-between">
+                        <span class="text-[11px] font-bold tracking-widest uppercase text-white/90">LET'S BUILD SOMETHING TOGETHER</span>
+                        <span class="material-symbols-outlined text-base text-soft-sky">auto_awesome</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Kontak Section -->
+    <footer class="bg-[#120f1a] border-t border-white/10 py-16 relative overflow-hidden" id="kontak">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+
+                <!-- Left Column: Title & CTA -->
+                <div class="lg:col-span-5 space-y-6 reveal-item">
+                    <h2 class="font-headline-lg text-4xl md:text-5xl font-extrabold text-white uppercase tracking-tight leading-tight">
+                        Let's Work<br/>
+                        <span class="text-soft-sky">Together</span>
+                    </h2>
+                    <p class="font-body-md text-hero-muted max-w-md leading-relaxed text-sm">
+                        Saya terbuka untuk kesempatan magang dan kolaborasi proyek. Mari ciptakan solusi digital yang berdampak bersama.
+                    </p>
+                    <div class="pt-2 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full border border-soft-sky/40 flex items-center justify-center text-soft-sky">
+                            <span class="material-symbols-outlined text-lg">arrow_downward</span>
+                        </div>
+                        <span class="text-xs font-semibold text-white tracking-widest uppercase">Available for Internship</span>
+                    </div>
+                </div>
+
+                <!-- Middle Column: Contact Info Chips -->
+                <div class="lg:col-span-4 space-y-4 reveal-item reveal-delay-100">
+                    <a class="dark-card p-4 rounded-2xl flex items-center gap-4 hover:border-primary-container/60 transition-colors group" href="mailto:tikaadella0204@gmail.com">
+                        <div class="w-11 h-11 rounded-full border border-primary-container/40 bg-primary/20 flex items-center justify-center text-primary-container group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                            <span class="material-symbols-outlined text-xl" data-icon="mail">mail</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-hero-muted font-medium uppercase tracking-wider">Email Direct</p>
+                            <p class="font-label-sm text-sm text-white font-semibold">tikaadella0204@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a class="dark-card p-4 rounded-2xl flex items-center gap-4 hover:border-soft-sky/60 transition-colors group" href="tel:081222809113">
+                        <div class="w-11 h-11 rounded-full border border-soft-sky/40 bg-soft-sky/20 flex items-center justify-center text-soft-sky group-hover:bg-soft-sky group-hover:text-hero-dark transition-colors shrink-0">
+                            <span class="material-symbols-outlined text-xl" data-icon="phone">phone</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-hero-muted font-medium uppercase tracking-wider">Phone / WhatsApp</p>
+                            <p class="font-label-sm text-sm text-white font-semibold">0812 2280 9113</p>
+                        </div>
+                    </a>
+
+                    <div class="dark-card p-4 rounded-2xl flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-hero-muted shrink-0">
+                            <span class="material-symbols-outlined text-xl" data-icon="location_on">location_on</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-hero-muted font-medium uppercase tracking-wider">Location</p>
+                            <p class="font-label-sm text-sm text-white font-semibold">Jawa Barat, Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Decorative Laptop Mockup Card -->
+                <div class="lg:col-span-3 reveal-item reveal-delay-200">
+                    <div class="dark-card p-5 rounded-3xl border border-white/10 bg-gradient-to-b from-[#252033] to-[#181324] relative overflow-hidden shadow-2xl">
+                        <div class="h-6 border-b border-white/10 bg-black/40 rounded-t-xl flex items-center px-3 gap-1.5 mb-3">
+                            <div class="w-2 h-2 rounded-full bg-red-400"></div>
+                            <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+                            <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                            <span class="text-[9px] text-hero-muted ml-1 font-mono">tikaadela-portfolio.dev</span>
+                        </div>
+                        <div class="space-y-2 p-2">
+                            <div class="h-2 w-24 bg-soft-sky/40 rounded"></div>
+                            <div class="h-2 w-32 bg-primary-container/30 rounded"></div>
+                            <div class="h-16 bg-white/5 rounded-xl border border-white/5 p-3 flex items-center justify-between mt-3">
+                                <div class="space-y-1">
+                                    <div class="h-1.5 w-16 bg-soft-sky/60 rounded"></div>
+                                    <div class="h-1.5 w-20 bg-white/30 rounded"></div>
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-primary/40 border border-primary-container/40"></div>
+                            </div>
+                        </div>
+                        <div class="pt-4 text-center">
+                            <span class="text-[10px] text-hero-muted font-mono uppercase tracking-widest">Tika Adela • Dev Studio</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Divider & Social Bar -->
+            <div class="w-full border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 reveal-item">
+                <div class="font-headline-md text-headline-md font-bold text-white text-lg flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-soft-sky"></span>
+                    Tika Adela
+                </div>
+                <div class="font-body-md text-body-md text-hero-muted text-xs">© 2026 Tika Adela. All rights reserved.</div>
+                <div class="flex gap-4">
+                    <a class="font-label-sm text-xs text-hero-muted hover:text-soft-sky transition-colors" href="#">LinkedIn</a>
+                    <a class="font-label-sm text-xs text-hero-muted hover:text-soft-sky transition-colors" href="#">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</main>
+
+<script>
+    /* Initialize JS Class for Smooth Reveal Fallback */
+    document.documentElement.classList.add('js');
+
+    /* 1. Mobile Menu Animated Toggle & Click Outside Handler */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    if (mobileMenuBtn && mobileMenu && menuIcon) {
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = mobileMenu.classList.contains('menu-open');
+            if (isOpen) {
+                mobileMenu.classList.remove('menu-open');
+                menuIcon.classList.remove('rotated');
+                setTimeout(() => { menuIcon.textContent = 'menu'; }, 150);
+            } else {
+                mobileMenu.classList.add('menu-open');
+                menuIcon.classList.add('rotated');
+                setTimeout(() => { menuIcon.textContent = 'close'; }, 150);
+            }
+        });
+
+        // Close when clicking any nav link
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('menu-open');
+                menuIcon.classList.remove('rotated');
+                setTimeout(() => { menuIcon.textContent = 'menu'; }, 150);
+            });
+        });
+
+        // Close when clicking outside header container
+        document.addEventListener('click', (e) => {
+            const header = document.getElementById('main-header');
+            if (header && !header.contains(e.target) && mobileMenu.classList.contains('menu-open')) {
+                mobileMenu.classList.remove('menu-open');
+                menuIcon.classList.remove('rotated');
+                setTimeout(() => { menuIcon.textContent = 'menu'; }, 150);
+            }
+        });
+    }
+
+    /* 2. Scroll Reveal Observer */
+    const revealItems = document.querySelectorAll('.reveal-item');
+    if ('IntersectionObserver' in window) {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+        // Fallback for browsers without IntersectionObserver
+        revealItems.forEach(item => item.classList.add('revealed'));
+    }
+
+    /* 3. Active Nav & 2-State Navbar Transition Handler (State 1: Full-Width Transparent -> State 2: Floating Pill) */
+    const mainHeader = document.getElementById('main-header');
+    const sections = document.querySelectorAll('section, footer');
+    const desktopNavLinks = document.querySelectorAll('#desktop-nav .nav-link');
+    const mobileNavLinks = document.querySelectorAll('#mobile-nav .mobile-nav-link');
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                // Trigger State 2 (Floating Pill) past scrollY > 50px
+                if (window.scrollY > 50) {
+                    mainHeader.classList.add('nav-scrolled');
+                } else {
+                    mainHeader.classList.remove('nav-scrolled');
+                }
+
+                // Active Section Highlight (Tentang, Keahlian, Proyek, Pendidikan, Kontak)
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 140;
+                    const sectionHeight = section.offsetHeight;
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                desktopNavLinks.forEach(link => {
+                    link.classList.remove('text-soft-sky', 'bg-primary/30', 'font-semibold');
+                    link.classList.add('text-hero-muted', 'font-medium');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.remove('text-hero-muted', 'font-medium');
+                        link.classList.add('text-soft-sky', 'bg-primary/30', 'font-semibold');
+                    }
+                });
+
+                mobileNavLinks.forEach(link => {
+                    link.classList.remove('text-soft-sky', 'bg-primary/30', 'font-semibold');
+                    link.classList.add('text-hero-muted', 'font-medium');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.remove('text-hero-muted', 'font-medium');
+                        link.classList.add('text-soft-sky', 'bg-primary/30', 'font-semibold');
+                    }
+                });
+
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    /* 4. Language Switch Handler (ID / EN) */
+    const langIdBtns = [document.getElementById('lang-id'), document.getElementById('mobile-lang-id')];
+    const langEnBtns = [document.getElementById('lang-en'), document.getElementById('mobile-lang-en')];
+
+    function setLanguage(lang) {
+        if (lang === 'id') {
+            langIdBtns.forEach(btn => btn && (btn.className = 'px-2.5 py-0.5 rounded-full font-bold bg-primary text-white transition-colors'));
+            langEnBtns.forEach(btn => btn && (btn.className = 'px-2.5 py-0.5 rounded-full font-medium text-hero-muted hover:text-white transition-colors'));
+        } else {
+            langEnBtns.forEach(btn => btn && (btn.className = 'px-2.5 py-0.5 rounded-full font-bold bg-primary text-white transition-colors'));
+            langIdBtns.forEach(btn => btn && (btn.className = 'px-2.5 py-0.5 rounded-full font-medium text-hero-muted hover:text-white transition-colors'));
+        }
+    }
+
+    langIdBtns.forEach(btn => btn && btn.addEventListener('click', () => setLanguage('id')));
+    langEnBtns.forEach(btn => btn && btn.addEventListener('click', () => setLanguage('en')));
+
+    /* 5. Download CV Action Handler — links directly to PDF file */
+
+    /* 6. Hero Typewriter Effect (Vanilla JS) */
+    (function initTypewriter() {
+        const elGreeting = document.getElementById('tw-greeting');
+        const elNameLine1 = document.getElementById('tw-name-line1');
+        const elNameLine2 = document.getElementById('tw-name-line2');
+        const elSubtitle = document.getElementById('tw-subtitle');
+
+        const cursor1 = document.getElementById('tw-cursor-1');
+        const cursor2 = document.getElementById('tw-cursor-2');
+        const cursor3 = document.getElementById('tw-cursor-3');
+
+        if (!elGreeting || !elNameLine1 || !elNameLine2 || !elSubtitle) return;
+
+        // Accessibility: Respect prefers-reduced-motion
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) return; // Keep static text intact
+
+        // Clear initial text for typewriter animation
+        elGreeting.textContent = '';
+        elNameLine1.textContent = '';
+        elNameLine2.textContent = '';
+        elSubtitle.textContent = '';
+
+        const isMobile = window.innerWidth <= 767;
+        const typingSpeed = isMobile ? 40 : 50; // 40-50ms per character
+        const pauseDelay = 350; // ms pause between blocks
+
+        const textGreeting = "Hello, I'm";
+        const textName1 = "TIKA";
+        const textName2 = "ADELA";
+        const textSubtitle = "Mahasiswa Teknik Informatika";
+
+        let idx = 0;
+
+        function stepGreeting() {
+            if (cursor1) cursor1.classList.remove('hidden');
+            if (idx <= textGreeting.length) {
+                elGreeting.textContent = textGreeting.slice(0, idx++);
+                setTimeout(stepGreeting, typingSpeed);
+            } else {
+                if (cursor1) cursor1.classList.add('hidden');
+                idx = 0;
+                setTimeout(stepNameLine1, pauseDelay);
+            }
+        }
+
+        function stepNameLine1() {
+            if (cursor2) cursor2.classList.remove('hidden');
+            if (idx <= textName1.length) {
+                elNameLine1.textContent = textName1.slice(0, idx++);
+                setTimeout(stepNameLine1, typingSpeed);
+            } else {
+                idx = 0;
+                setTimeout(stepNameLine2, typingSpeed);
+            }
+        }
+
+        function stepNameLine2() {
+            if (idx <= textName2.length) {
+                elNameLine2.textContent = textName2.slice(0, idx++);
+                setTimeout(stepNameLine2, typingSpeed);
+            } else {
+                if (cursor2) cursor2.classList.add('hidden');
+                idx = 0;
+                setTimeout(stepSubtitle, pauseDelay);
+            }
+        }
+
+        function stepSubtitle() {
+            if (cursor3) cursor3.classList.remove('hidden');
+            if (idx <= textSubtitle.length) {
+                elSubtitle.textContent = textSubtitle.slice(0, idx++);
+                setTimeout(stepSubtitle, typingSpeed);
+            } else {
+                if (cursor3) {
+                    setTimeout(() => {
+                        cursor3.style.transition = 'opacity 500ms';
+                        cursor3.style.opacity = '0';
+                    }, 2500);
+                }
+            }
+        }
+
+        // Start typing sequence
+        setTimeout(stepGreeting, 200);
+    })();
+
+    /* =========================================
+       BASIC WEBSITE INTERACTION PROTECTION
+       ========================================= */
+    (function initBasicProtection() {
+        function isEditable(el) {
+            if (!el) return false;
+            const tag = el.tagName ? el.tagName.toUpperCase() : '';
+            return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+        }
+
+        // 1. Nonaktifkan Right Click / Context Menu
+        document.addEventListener('contextmenu', function (event) {
+            event.preventDefault();
+        });
+
+        // 2. Blok Drag Start pada Gambar
+        document.addEventListener('dragstart', function (event) {
+            if (event.target && event.target.tagName === 'IMG') {
+                event.preventDefault();
+            }
+        });
+
+        // 3. Blok Copy & Cut secara silent (kecuali di dalam input/form)
+        document.addEventListener('copy', function (event) {
+            if (!isEditable(event.target)) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener('cut', function (event) {
+            if (!isEditable(event.target)) {
+                event.preventDefault();
+            }
+        });
+
+        // 4. Blok Shortcut Keyboard DevTools & View Source & Actions (Ctrl+U, F12, Ctrl+Shift+I/J/C, Ctrl+S, Ctrl+P, dll)
+        document.addEventListener('keydown', function (event) {
+            const key = event.key ? event.key.toLowerCase() : '';
+            const code = event.code ? event.code.toLowerCase() : '';
+
+            // F12 Key
+            if (event.key === 'F12' || code === 'f12') {
+                event.preventDefault();
+                event.stopPropagation();
+                return;
+            }
+
+            // DevTools Shortcuts: Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C (atau Cmd+Opt+I/J/C di Mac)
+            if ((event.ctrlKey || event.metaKey) && event.shiftKey && ['i', 'j', 'c'].includes(key)) {
+                event.preventDefault();
+                event.stopPropagation();
+                return;
+            }
+
+            // View Source (Ctrl+U), Save (Ctrl+S), Print (Ctrl+P)
+            if ((event.ctrlKey || event.metaKey) && ['u', 's', 'p'].includes(key)) {
+                event.preventDefault();
+                event.stopPropagation();
+                return;
+            }
+
+            // Copy (Ctrl+C) & Cut (Ctrl+X) di luar elemen form
+            if ((event.ctrlKey || event.metaKey) && ['c', 'x'].includes(key) && !isEditable(event.target)) {
+                event.preventDefault();
+                event.stopPropagation();
+                return;
+            }
+        });
+    })();
+</script>
+</body>
+</html>
